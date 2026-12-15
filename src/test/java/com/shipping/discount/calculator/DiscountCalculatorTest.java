@@ -101,6 +101,17 @@ class DiscountCalculatorTest {
         assertEquals(new BigDecimal("1.00"), results.get(0).discount());
     }
 
+        @Test
+    void startsNewLimitInSameMonthOfNextYear() {
+        Shipment nextYear = new Shipment(
+                LocalDate.of(2016, 2, 1), PackageSize.MEDIUM, Carrier.LA_POSTE);
+
+        List<PricedShipment> results =
+                calculator("2.00", TWO_EUROS_OFF).calculate(List.of(EARLY, nextYear));
+
+        assertEquals(new BigDecimal("2.00"), results.get(1).discount());
+    }
+
     private static DiscountCalculator calculator(String limit, DiscountRule... rules) {
         return new DiscountCalculator(
                 PriceList.forFrance(), List.of(rules), new MonthlyDiscountLimit(new BigDecimal(limit)));
