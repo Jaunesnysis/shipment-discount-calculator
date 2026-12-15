@@ -33,7 +33,13 @@ class EndToEndTest {
 
     @Test
     void readsDefaultInputFileWhenNoArgumentIsGiven() {
-        assertEquals(0, run());
+        run("input.txt");
+        List<String> expected = outputLines();
+        out.reset();
+
+        run();
+
+        assertEquals(expected, outputLines());
     }
 
     @Test
